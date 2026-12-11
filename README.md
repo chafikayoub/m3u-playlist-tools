@@ -15,9 +15,9 @@ It's the same logic that runs the free online tools on [PlaylistM3U](https://pla
 ## Install
 
 ```bash
-npm install m3u-playlist-tools
+npm install github:chafikayoub/m3u-playlist-tools
 # or run it without installing:
-npx m3u-playlist-tools check playlist.m3u
+npx github:chafikayoub/m3u-playlist-tools check playlist.m3u
 ```
 
 ## Command line
@@ -34,7 +34,7 @@ Inputs can be local files or `http(s)` URLs.
 ## Library
 
 ```js
-import { parseM3U, validateM3U, toJSON, mergePlaylists } from 'm3u-playlist-tools';
+import { parseM3U, validateM3U, toJSON, mergePlaylists } from 'm3u-playlist-tools'; // after npm install github:chafikayoub/m3u-playlist-tools
 
 const { channels, issues } = validateM3U(text);
 for (const i of issues) console.log(i.severity, i.line, i.message);
