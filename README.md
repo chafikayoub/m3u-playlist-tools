@@ -1,6 +1,6 @@
 # m3u-playlist-tools
 
-Check, convert and merge **M3U / M3U8 IPTV playlists**. This is a small JavaScript library and command-line tool with zero dependencies. It runs in Node 18+ and in the browser.
+Check, convert, merge and **test the stream links** of M3U / M3U8 IPTV playlists. This is a small JavaScript library and command-line tool with zero dependencies. It runs in Node 18+ and in the browser.
 
 It's the same logic that runs the free online tools on [PlaylistM3U](https://playlistm3u.com/m3u/). If you'd rather not install anything, use those:
 
@@ -27,7 +27,30 @@ m3u-tools check playlist.m3u                 # errors and warnings; exits 1 if t
 m3u-tools convert playlist.m3u --to csv -o channels.csv
 m3u-tools merge a.m3u b.m3u --by-name -o merged.m3u
 m3u-tools groups https://iptv-org.github.io/iptv/countries/us.m3u
+m3u-tools probe https://iptv-org.github.io/iptv/categories/news.m3u --alive-out news-working.m3u
 ```
+
+### Find dead links with `probe`
+
+`probe` requests every stream URL (16 at a time) and reports the ones that don't answer. With `--alive-out` it writes a new playlist containing only the working channels.
+
+```text
+$ m3u-tools probe https://iptv-org.github.io/iptv/categories/news.m3u --limit 60
+DEAD  360 (720p) [Not 24/7]  (HTTP 404)  https://turkmedya-live.ercdn.net/tv360/tv360.m3u8
+DEAD  A24 (1080p)  (timeout)  http://138.59.227.20:8000/play/a05u/index.m3u8
+...
+45 of 60 stream(s) answered (75.0%), 15 dead or unreachable.
+```
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--concurrency N` | 16 | Requests in flight at once |
+| `--timeout MS` | 8000 | Per-request timeout |
+| `--limit N` | all | Only test the first N channels |
+| `--alive-out FILE` | | Write the working channels to a new M3U |
+| `--json` | | Machine-readable results, with alive/total per group |
+
+A stream counts as alive when it returns HTTP 2xx (redirects are followed). The probe tries `HEAD` first and falls back to a ranged `GET`, because many IPTV servers reject `HEAD`. A 2xx proves the stream exists right now. It doesn't prove the video plays, and geo-blocked streams (HTTP 403) can work from another country.
 
 Inputs can be local files or `http(s)` URLs.
 
@@ -50,6 +73,9 @@ console.log(merged.channels.length, 'channels,', merged.duplicates, 'duplicates 
 | `toM3U / toJSON / toCSV / toURLList(channels)` | `string` |
 | `mergePlaylists(texts, { dedupeByName })` | `{ channels, duplicates }` |
 | `countByGroup(channels)` | `{ [groupTitle]: count }` |
+| `probeChannels(channels, { concurrency, timeoutMs, onResult })` | `Promise` of `{ channel, alive, status, ms, error }[]` (Node 18+; browsers block most streams via CORS) |
+| `probeURL(url, { timeoutMs })` | `Promise<{ url, alive, status, ms, error }>` |
+| `summarizeProbe(results)` | `{ total, alive, dead, byGroup }` |
 
 ## What the checker catches
 

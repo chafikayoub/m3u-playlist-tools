@@ -60,3 +60,9 @@ test('merges and de-duplicates', () => {
 test('counts by group', () => {
   assert.deepEqual(countByGroup(parseM3U(SAMPLE)), { News: 1, Sports: 1 });
 });
+
+test('ignores commas inside quoted attributes', () => {
+  const ch = parseM3U('#EXTM3U\n#EXTINF:-1 http-user-agent="Mozilla/5.0 (KHTML, like Gecko)" group-title="News",Real Name, HD\nhttps://example.com/a.m3u8\n');
+  assert.equal(ch[0].name, 'Real Name, HD');
+  assert.equal(ch[0].group, 'News');
+});

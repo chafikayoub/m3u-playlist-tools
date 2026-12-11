@@ -15,6 +15,16 @@ function attr(line, name) {
   return m ? m[1] : '';
 }
 
+/** The display name: everything after the first comma that is outside quotes. */
+function titleOf(line) {
+  let quoted = false;
+  for (let i = 0; i < line.length; i++) {
+    if (line[i] === '"') quoted = !quoted;
+    else if (line[i] === ',' && !quoted) return line.slice(i + 1).trim();
+  }
+  return '';
+}
+
 function stripBOM(text) {
   return text.charCodeAt(0) === 0xfeff ? text.slice(1) : text;
 }
@@ -33,7 +43,7 @@ export function parseM3U(text) {
     if (!line) return;
     if (line.startsWith('#EXTINF')) {
       pending = {
-        name: line.split(',').slice(1).join(',').trim(),
+        name: titleOf(line),
         url: '',
         group: attr(line, 'group-title'),
         logo: attr(line, 'tvg-logo'),
@@ -76,7 +86,7 @@ export function validateM3U(text) {
       if (pending) add('error', n, `Two #EXTINF lines in a row (line ${pending.line} has no stream URL).`);
       if (!line.includes(',')) add('error', n, 'Malformed #EXTINF: missing comma before the channel name.');
       pending = {
-        name: line.split(',').slice(1).join(',').trim() || '(unnamed channel)',
+        name: titleOf(line) || '(unnamed channel)',
         url: '',
         group: attr(line, 'group-title'),
         logo: attr(line, 'tvg-logo'),
@@ -183,3 +193,5 @@ export function countByGroup(channels) {
   }
   return out;
 }
+
+export { probeURL, probeChannels, summarizeProbe } from './probe.js';

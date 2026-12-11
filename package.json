@@ -1,7 +1,7 @@
 {
   "name": "m3u-playlist-tools",
-  "version": "1.0.0",
-  "description": "Check, convert and merge M3U / M3U8 IPTV playlists. Zero dependencies, Node and browser.",
+  "version": "1.1.0",
+  "description": "Check, convert, merge and dead-link test M3U / M3U8 IPTV playlists. Zero dependencies.",
   "type": "module",
   "main": "src/index.js",
   "exports": "./src/index.js",
@@ -9,7 +9,7 @@
   "files": ["src", "bin"],
   "scripts": { "test": "node --test test/*.test.js" },
   "engines": { "node": ">=18" },
-  "keywords": ["m3u", "m3u8", "iptv", "playlist", "validator", "converter", "merge", "tivimate", "vlc", "kodi"],
+  "keywords": ["dead-link-checker", "stream-checker", "m3u", "m3u8", "iptv", "playlist", "validator", "converter", "merge", "tivimate", "vlc", "kodi"],
   "homepage": "https://playlistm3u.com/m3u/",
   "repository": { "type": "git", "url": "git+https://github.com/chafikayoub/m3u-playlist-tools.git" },
   "bugs": { "url": "https://github.com/chafikayoub/m3u-playlist-tools/issues" },
