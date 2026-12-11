@@ -73,7 +73,7 @@ export function validateM3U(text) {
   const channels = [];
   const issues = [];
   const add = (severity, line, message) => issues.push({ severity, line, message });
-  const hasHeader = lines.length > 0 && lines[0].trim() === '#EXTM3U';
+  const hasHeader = lines.length > 0 && /^#EXTM3U(\s|$)/.test(lines[0].trim());
   if (hadBOM) add('error', 1, 'File starts with a BOM character before #EXTM3U; save as UTF-8 without BOM.');
   if (!hasHeader) add('error', 1, 'Missing #EXTM3U header on the first line.');
   const seen = new Map();

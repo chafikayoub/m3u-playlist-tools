@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 (2026-12-11)
+
+- Fix: `check` reported "Missing #EXTM3U header" for headers that carry attributes, such as `#EXTM3U x-tvg-url="..."` used by iptv-org and most providers.
+
 ## 1.1.0 (2026-12-11)
 
 - New `probe` command and `probeChannels` / `probeURL` / `summarizeProbe` API: test every stream URL in a playlist, report dead links, and write a playlist with only the working channels (`--alive-out`).

@@ -66,3 +66,9 @@ test('ignores commas inside quoted attributes', () => {
   assert.equal(ch[0].name, 'Real Name, HD');
   assert.equal(ch[0].group, 'News');
 });
+
+test('accepts a header with attributes such as x-tvg-url', () => {
+  const { issues, hasHeader } = validateM3U('#EXTM3U x-tvg-url="https://example.com/epg.xml.gz"\n#EXTINF:-1,A\nhttps://example.com/a.m3u8\n');
+  assert.equal(hasHeader, true);
+  assert.equal(issues.filter((i) => i.severity === 'error').length, 0);
+});
